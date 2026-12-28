@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#0B0D11">
+
+    <!-- صورة الباثفندر R51 في صحراء دبي -->
+    <ImageView
+        android:id="@+id/splash_bg"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:src="@drawable/splash_pathfinder"
+        android:scaleType="centerCrop"
+        android:alpha="0" />
+
+    <!-- طبقة تعتيم فخمة بنسبة 55% لحماية العين وإبراز النصوص -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:background="#8C000000" />
+
+    <!-- المحتوى الترحيبي المتحرك -->
+    <LinearLayout
+        android:id="@+id/welcome_container"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:gravity="center"
+        android:layout_gravity="center"
+        android:alpha="0"
+        android:scaleX="0.8"
+        android:scaleY="0.8">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="NISSAN PATHFINDER"
+            android:textColor="#FFFFFF"
+            android:textSize="28sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.2" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="R51 EDITION · CarPlay"
+            android:textColor="#D1D5DB"
+            android:textSize="16sp"
+            android:layout_marginTop="4dp"
+            android:letterSpacing="0.1" />
+
+        <ProgressBar
+            android:layout_width="36dp"
+            android:layout_height="36dp"
+            android:layout_marginTop="24dp"
+            android:indeterminateTint="#FFFFFF" />
+    </LinearLayout>
+</FrameLayout>
