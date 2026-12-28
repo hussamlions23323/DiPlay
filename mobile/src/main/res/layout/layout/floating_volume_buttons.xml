@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="#99000000"
+    android:padding="6dp"
+    android:layout_gravity="end|center_vertical"
+    android:layout_marginEnd="12dp">
+
+    <ImageButton
+        android:id="@+id/btn_volume_up"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@android:drawable/ic_input_add"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:tint="#FFFFFF"
+        android:contentDescription="Volume Up" />
+
+    <View
+        android:layout_width="30dp"
+        android:layout_height="1dp"
+        android:background="#44FFFFFF"
+        android:layout_gravity="center"
+        android:layout_marginVertical="4dp"/>
+
+    <ImageButton
+        android:id="@+id/btn_volume_down"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:src="@android:drawable/ic_input_delete"
+        android:background="?android:attr/selectableItemBackgroundBorderless"
+        android:tint="#FFFFFF"
+        android:contentDescription="Volume Down" />
+</LinearLayout>
