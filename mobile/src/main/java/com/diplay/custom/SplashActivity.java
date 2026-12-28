@@ -5,7 +5,6 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.os.Handler;
 import android.os.Looper;
-import android.view.View;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
 
@@ -34,11 +33,12 @@ public class SplashActivity extends Activity {
                 .setStartDelay(300)
                 .start();
 
-        // الانتقال للواجهة الرئيسية بعد 3 ثوانٍ
+        // الانتقال التلقائي للواجهة الرئيسية لـ DiPlay بعد 3 ثوانٍ
         new Handler(Looper.getMainLooper()).postDelayed(() -> {
-            // ملاحظة: سنضع هنا اسم الـ Activity الرئيسية بعد ما نراجع ملف AndroidManifest.xml
-            // startActivity(new Intent(SplashActivity.this, MainActivity.class));
-            // finish();
+            Intent intent = new Intent();
+            intent.setClassName(this, "com.shilapi.xcertplay.DiPlayActivity");
+            startActivity(intent);
+            finish();
         }, 3000);
     }
 }
