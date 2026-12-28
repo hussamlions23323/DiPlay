@@ -7,6 +7,7 @@ import android.os.Handler;
 import android.os.Looper;
 import android.widget.ImageView;
 import android.widget.LinearLayout;
+import com.shilapi.xcertplay.R;
 
 public class SplashActivity extends Activity {
 
