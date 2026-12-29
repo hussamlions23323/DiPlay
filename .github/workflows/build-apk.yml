@@ -18,8 +18,22 @@ jobs:
       - name: Setup Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Debug APK
-        run: ./gradlew :mobile:assembleDebug
+      - name: Provision CarPlay authentication assets
+        env:
+          DIPLAY_CERT_B64: ${{ secrets.DIPLAY_CERT_B64 }}
+          DIPLAY_IDENTITY_B64: ${{ secrets.DIPLAY_IDENTITY_B64 }}
+        run: |
+          set -euo pipefail
+          mkdir -p /tmp/auth-assets/offline-mfi
+          printf '%s' "$DIPLAY_CERT_B64" | tr -d '[:space:]' | base64 -d > /tmp/auth-assets/offline-mfi/certificate.p7b
+          printf '%s' "$DIPLAY_IDENTITY_B64" | tr -d '[:space:]' | base64 -d > /tmp/auth-assets/offline-mfi/identity.pk8
+          test -s /tmp/auth-assets/offline-mfi/certificate.p7b
+          test -s /tmp/auth-assets/offline-mfi/identity.pk8
+
+      - name: Build Standalone Debug APK
+        env:
+          DIPLAY_AUTH_ASSETS_DIR: /tmp/auth-assets
+        run: ./gradlew :mobile:assembleStandaloneDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
